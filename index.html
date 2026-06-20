@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="IELTS Buddy">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2B6CB0">
+<meta name="description" content="Friendly, big-button IELTS practice with AI scoring for Reading, Listening, Writing and Speaking.">
+<title>IELTS Buddy</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.47.0/iconfont/tabler-icons.min.css">
+<style>
+:root{
+  --ink:#2B3340;
+  --ink-soft:#5B6B7F;
+  --ink-faint:#94A3B8;
+  --paper:#FFFCF6;
+  --card:#FFFFFF;
+  --line:#E7E0D2;
+
+  --blue:#2B6CB0;
+  --blue-dark:#1E4E80;
+  --blue-bg:#E8F1FC;
+  --blue-bg-deep:#D4E8FA;
+
+  --green:#2F9E5E;
+  --green-dark:#1F7A45;
+  --green-bg:#E5F7EC;
+
+  --amber:#E08A1E;
+  --amber-dark:#A8650F;
+  --amber-bg:#FDF1DE;
+
+  --red:#D9534F;
+  --red-dark:#A33330;
+  --red-bg:#FCEAEA;
+
+  --purple:#8B5FBF;
+  --purple-dark:#603F8B;
+  --purple-bg:#F1E9FA;
+
+  --radius-sm:14px;
+  --radius-md:20px;
+  --radius-lg:28px;
+  --radius-pill:999px;
+
+  --tap:64px;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+
+  --font-display:'Baloo 2',system-ui,sans-serif;
+  --font-body:'Nunito',system-ui,sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:var(--font-body);
+  background:
+    radial-gradient(circle at 12% 8%, #FFF3D6 0%, transparent 38%),
+    radial-gradient(circle at 88% 92%, #DCEFFF 0%, transparent 42%),
+    var(--paper);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior-y:none;
+}
+button{font-family:inherit;border:none;background:none;cursor:pointer;color:inherit}
+button:active{transform:scale(0.97)}
+textarea,select{font-family:inherit}
+
+.app{
+  max-width:480px;
+  margin:0 auto;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+}
+
+.statusbar{height:var(--safe-top);flex-shrink:0}
+
+.screen{display:none;flex:1;flex-direction:column;padding:0 18px;animation:riseIn .32s cubic-bezier(.2,.8,.3,1)}
+.screen.active{display:flex}
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:10px}
+
+/* ===== TOP BAR ===== */
+.topbar{
+  display:flex;align-items:center;gap:10px;
+  padding:14px 0 10px;
+  flex-shrink:0;
+}
+.icon-btn{
+  width:48px;height:48px;border-radius:var(--radius-pill);
+  display:flex;align-items:center;justify-content:center;
+  background:var(--card);border:2px solid var(--line);
+  font-size:22px;color:var(--ink-soft);
+  flex-shrink:0;
+}
+.icon-btn:active{background:var(--blue-bg)}
+.topbar-title{font-family:var(--font-display);font-weight:700;font-size:19px;flex:1}
+
+/* ===== HOME ===== */
+.mascot-card{
+  background:linear-gradient(160deg,var(--blue) 0%,var(--blue-dark) 100%);
+  border-radius:var(--radius-lg);
+  padding:26px 22px 24px;
+  margin:6px 0 22px;
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+}
+.mascot-card::after{
+  content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;
+  background:rgba(255,255,255,0.10);border-radius:50%;
+}
+.mascot-emoji-wrap{
+  width:64px;height:64px;border-radius:50%;
+  background:rgba(255,255,255,0.18);
+  display:flex;align-items:center;justify-content:center;
+  font-size:32px;margin-bottom:14px;
+  border:2px solid rgba(255,255,255,0.35);
+}
+.mascot-title{font-family:var(--font-display);font-weight:800;font-size:25px;line-height:1.2;margin-bottom:8px}
+.mascot-sub{font-size:15px;line-height:1.5;opacity:0.92;max-width:320px;position:relative}
+
+.section-head{
+  display:flex;align-items:center;gap:10px;
+  margin:4px 0 14px;
+}
+.section-num{
+  width:30px;height:30px;border-radius:50%;
+  background:var(--ink);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:700;font-size:14px;flex-shrink:0;
+}
+.section-title{font-family:var(--font-display);font-weight:700;font-size:17px}
+
+.diff-row{display:flex;gap:10px;margin-bottom:28px}
+.diff-card{
+  flex:1;
+  background:var(--card);
+  border:3px solid var(--line);
+  border-radius:var(--radius-md);
+  padding:16px 8px 14px;
+  text-align:center;
+  min-height:var(--tap);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  transition:border-color .15s,transform .1s,background .15s;
+}
+.diff-card:active{transform:scale(0.96)}
+.diff-emoji{font-size:26px;line-height:1}
+.diff-name{font-family:var(--font-display);font-weight:700;font-size:14px}
+.diff-sub{font-size:11px;color:var(--ink-faint);font-weight:600}
+
+.diff-card.sel-easy{border-color:var(--green);background:var(--green-bg)}
+.diff-card.sel-easy .diff-name{color:var(--green-dark)}
+.diff-card.sel-medium{border-color:var(--amber);background:var(--amber-bg)}
+.diff-card.sel-medium .diff-name{color:var(--amber-dark)}
+.diff-card.sel-hard{border-color:var(--red);background:var(--red-bg)}
+.diff-card.sel-hard .diff-name{color:var(--red-dark)}
+
+.mod-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px}
+.mod-card{
+  background:var(--card);
+  border:3px solid var(--line);
+  border-radius:var(--radius-md);
+  padding:18px 14px;
+  text-align:left;
+  min-height:128px;
+  display:flex;flex-direction:column;gap:8px;
+  transition:border-color .15s,transform .1s,background .15s;
+}
+.mod-card:active{transform:scale(0.96)}
+.mod-emoji-circle{
+  width:44px;height:44px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;
+  background:var(--blue-bg);
+}
+.mod-name{font-family:var(--font-display);font-weight:700;font-size:15px}
+.mod-time{font-size:11px;color:var(--ink-faint);font-weight:700;display:flex;align-items:center;gap:4px}
+
+.mod-card.selected{border-color:var(--blue);background:var(--blue-bg)}
+.mod-card.selected .mod-emoji-circle{background:var(--blue-bg-deep)}
+.mod-card.selected .mod-name{color:var(--blue-dark)}
+
+.big-btn{
+  width:100%;
+  min-height:64px;
+  border-radius:var(--radius-pill);
+  background:var(--ink-faint);
+  color:#fff;
+  font-family:var(--font-display);font-weight:700;font-size:17px;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  margin-bottom:18px;
+  transition:background .15s,transform .1s;
+}
+.big-btn.ready{background:linear-gradient(135deg,var(--green) 0%,var(--green-dark) 100%)}
+.big-btn:active{transform:scale(0.97)}
+.big-btn:disabled{opacity:1}
+
+.helper-strip{
+  display:flex;align-items:flex-start;gap:10px;
+  background:var(--amber-bg);border-radius:var(--radius-md);
+  padding:14px 16px;margin-bottom:24px;
+  font-size:13px;color:var(--amber-dark);line-height:1.5;font-weight:600;
+}
+.helper-strip i{font-size:18px;flex-shrink:0;margin-top:1px}
+
+/* ===== TEST SCREEN ===== */
+.test-header{padding:14px 0 10px;flex-shrink:0}
+.test-meta-row{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.pill{
+  font-size:12px;font-weight:700;padding:6px 14px;border-radius:var(--radius-pill);
+  font-family:var(--font-display);
+}
+.pill-blue{background:var(--blue-bg);color:var(--blue-dark)}
+.pill-green{background:var(--green-bg);color:var(--green-dark)}
+.pill-amber{background:var(--amber-bg);color:var(--amber-dark)}
+.pill-red{background:var(--red-bg);color:var(--red-dark)}
+
+.timer-pill{
+  margin-left:auto;
+  display:flex;align-items:center;gap:6px;
+  font-family:var(--font-display);font-weight:700;font-size:15px;
+  background:var(--ink);color:#fff;
+  padding:8px 16px;border-radius:var(--radius-pill);
+}
+.timer-pill.warn{background:var(--amber-dark)}
+.timer-pill.danger{background:var(--red-dark)}
+
+.progress-track{height:10px;background:var(--line);border-radius:10px;overflow:hidden;margin-bottom:18px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:10px;transition:width .4s ease}
+
+.test-scroll{flex:1;overflow-y:auto;padding-bottom:20px;-webkit-overflow-scrolling:touch}
+
+.passage-card{
+  background:var(--card);border:2px solid var(--line);border-radius:var(--radius-md);
+  padding:18px;margin-bottom:18px;font-size:15.5px;line-height:1.85;
+  max-height:240px;overflow-y:auto;color:var(--ink);
+}
+.passage-card h4{font-family:var(--font-display);font-weight:700;font-size:15px;margin-bottom:10px;padding-bottom:10px;border-bottom:2px solid var(--line);color:var(--blue-dark)}
+
+.tts-bar{
+  display:flex;align-items:center;gap:10px;
+  background:var(--blue-bg);border:2px solid var(--blue-bg-deep);border-radius:var(--radius-md);
+  padding:12px 14px;margin-bottom:18px;
+}
+.tts-btn{
+  display:flex;align-items:center;gap:8px;
+  min-height:48px;padding:10px 18px;
+  background:var(--blue);color:#fff;border-radius:var(--radius-pill);
+  font-weight:700;font-size:14px;font-family:var(--font-display);
+}
+.tts-btn.playing{background:var(--blue-dark)}
+.tts-info{font-size:12px;color:var(--blue-dark);flex:1;font-weight:600;line-height:1.4}
+.tts-speed{display:flex;align-items:center;gap:6px}
+.tts-speed select{
+  font-size:13px;font-weight:700;border:2px solid var(--blue-bg-deep);border-radius:var(--radius-sm);
+  padding:6px 8px;background:#fff;color:var(--blue-dark);min-height:40px;
+}
+.wave{display:flex;align-items:center;gap:3px;height:18px}
+.wave span{display:inline-block;width:3px;background:var(--blue);border-radius:2px;animation:wave 1s ease-in-out infinite}
+.wave span:nth-child(1){animation-delay:0s;height:7px}
+.wave span:nth-child(2){animation-delay:.15s;height:14px}
+.wave span:nth-child(3){animation-delay:.3s;height:9px}
+.wave span:nth-child(4){animation-delay:.45s;height:16px}
+.wave span:nth-child(5){animation-delay:.6s;height:7px}
+@keyframes wave{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1)}}
+
+.q-num{font-size:13px;color:var(--ink-faint);margin-bottom:6px;font-weight:700}
+.q-text{font-family:var(--font-display);font-size:17px;font-weight:600;line-height:1.5;margin-bottom:14px;color:var(--ink)}
+.opts{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.opt{
+  display:flex;align-items:center;gap:14px;
+  min-height:var(--tap);
+  padding:14px 16px;
+  border:3px solid var(--line);border-radius:var(--radius-md);
+  font-size:15px;line-height:1.4;font-weight:600;color:var(--ink);
+  background:var(--card);
+  transition:all .15s;
+}
+.opt:active{transform:scale(0.98)}
+.opt.sel{border-color:var(--blue);background:var(--blue-bg);color:var(--blue-dark)}
+.opt-ltr{
+  width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:14px;flex-shrink:0;
+  background:var(--line);color:var(--ink-soft);
+  font-family:var(--font-display);
+}
+.opt.sel .opt-ltr{background:var(--blue);color:#fff}
+
+.nav-row{display:flex;gap:10px;margin-top:6px}
+.nbtn{
+  flex:1;min-height:var(--tap);
+  border:3px solid var(--line);border-radius:var(--radius-pill);
+  font-size:15px;font-weight:700;font-family:var(--font-display);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--card);color:var(--ink);
+}
+.nbtn.primary{background:linear-gradient(135deg,var(--green) 0%,var(--green-dark) 100%);color:#fff;border-color:transparent}
+
+.write-task{
+  background:var(--card);border:2px solid var(--line);border-radius:var(--radius-md);
+  padding:18px;margin-bottom:16px;font-size:15px;line-height:1.7;
+}
+.task-label{font-family:var(--font-display);font-size:12px;font-weight:700;color:var(--blue-dark);letter-spacing:.04em;margin-bottom:8px;text-transform:uppercase}
+textarea{
+  width:100%;padding:16px;border:3px solid var(--line);border-radius:var(--radius-md);
+  font-size:15.5px;line-height:1.7;resize:vertical;background:var(--card);color:var(--ink);
+  min-height:200px;
+}
+textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-bg)}
+.wc-row{display:flex;align-items:center;justify-content:space-between;margin-top:10px;margin-bottom:18px}
+.wc-num{font-size:13px;font-weight:800;font-family:var(--font-display)}
+.wc-req{font-size:12px;color:var(--ink-faint);font-weight:600}
+
+.speak-cue{background:var(--card);border:2px solid var(--line);border-radius:var(--radius-md);padding:18px;margin-bottom:16px}
+.cue-head{font-family:var(--font-display);font-size:16px;font-weight:700;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid var(--line);color:var(--blue-dark)}
+.cue-pts{list-style:none;margin-bottom:12px}
+.cue-pts li{font-size:14px;color:var(--ink-soft);padding:6px 0;display:flex;align-items:flex-start;gap:10px;line-height:1.5;font-weight:600}
+.cue-pts li::before{content:"\2022";color:var(--blue);font-weight:800;flex-shrink:0}
+.cue-note{font-size:12.5px;color:var(--ink-faint);border-top:2px solid var(--line);padding-top:10px;margin-top:6px;font-weight:600}
+
+/* ===== SCORING SCREEN ===== */
+.scoring-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 0}
+.score-mascot{
+  width:96px;height:96px;border-radius:50%;
+  background:linear-gradient(160deg,var(--blue) 0%,var(--blue-dark) 100%);
+  display:flex;align-items:center;justify-content:center;font-size:46px;
+  margin-bottom:22px;animation:bounce 1.6s ease-in-out infinite;
+}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.scoring-wrap h2{font-family:var(--font-display);font-size:21px;font-weight:700;margin-bottom:8px}
+.scoring-wrap p{font-size:14px;color:var(--ink-soft);margin-bottom:1.75rem;font-weight:600;max-width:300px}
+.score-steps{display:flex;flex-direction:column;gap:8px;width:100%;max-width:280px}
+.step-pill{
+  font-size:13px;font-weight:700;padding:12px 16px;border-radius:var(--radius-md);
+  background:var(--card);border:2px solid var(--line);color:var(--ink-faint);
+  display:flex;align-items:center;gap:10px;text-align:left;
+}
+.step-pill i{font-size:16px}
+.step-pill.active{background:var(--blue-bg);border-color:var(--blue-bg-deep);color:var(--blue-dark)}
+.step-pill.done{background:var(--green-bg);border-color:var(--green-bg);color:var(--green-dark)}
+
+/* ===== RESULTS ===== */
+.res-scroll{flex:1;overflow-y:auto;padding-bottom:24px;-webkit-overflow-scrolling:touch}
+.res-header{padding:14px 0 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.res-header h2{font-family:var(--font-display);font-size:19px;font-weight:700;flex:1}
+
+.band-hero{
+  text-align:center;padding:28px 16px 24px;
+  background:linear-gradient(160deg,var(--blue) 0%,var(--blue-dark) 100%);
+  border-radius:var(--radius-lg);margin-bottom:18px;color:#fff;position:relative;overflow:hidden;
+}
+.band-hero::after{content:"";position:absolute;left:-40px;bottom:-40px;width:150px;height:150px;background:rgba(255,255,255,.1);border-radius:50%}
+.band-emoji{font-size:38px;margin-bottom:6px;position:relative}
+.band-num{font-family:var(--font-display);font-size:58px;font-weight:800;line-height:1;position:relative}
+.band-lbl{font-size:13px;opacity:.85;margin-top:4px;font-weight:600;position:relative}
+.band-level{font-size:15px;font-weight:700;margin-top:10px;position:relative}
+.band-note{font-size:13px;opacity:.85;margin-top:4px;font-weight:600;position:relative}
+
+.crit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.crit-tile{background:var(--card);border:2px solid var(--line);border-radius:var(--radius-md);padding:16px}
+.crit-sc{font-family:var(--font-display);font-size:24px;font-weight:800;color:var(--blue);margin-bottom:3px}
+.crit-nm{font-size:12px;color:var(--ink-soft);font-weight:700;line-height:1.3}
+.crit-bar{height:6px;background:var(--line);border-radius:6px;margin-top:10px;overflow:hidden}
+.crit-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .6s ease}
+
+.fb-card{background:var(--card);border:2px solid var(--line);border-radius:var(--radius-md);margin-bottom:18px;overflow:hidden}
+.fb-section{padding:16px 18px}
+.fb-section+.fb-section{border-top:2px solid var(--line)}
+.fb-label{font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--blue-dark);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.fb-text{font-size:14.5px;line-height:1.7;color:var(--ink);font-weight:500}
+.tip-item{display:flex;align-items:flex-start;gap:12px;padding:8px 0;font-size:14.5px;line-height:1.5;font-weight:500}
+.tip-num{
+  width:26px;height:26px;border-radius:50%;background:var(--green-bg);color:var(--green-dark);
+  font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;
+  font-family:var(--font-display);
+}
+
+.res-actions{display:flex;gap:10px;padding-top:4px}
+
+/* ===== EMPTY-INSTALL HINT ===== */
+.install-hint{
+  position:fixed;left:0;right:0;bottom:0;
+  background:var(--ink);color:#fff;
+  padding:14px 20px calc(14px + var(--safe-bottom));
+  display:flex;align-items:center;gap:12px;
+  font-size:13px;font-weight:600;z-index:50;
+  max-width:480px;margin:0 auto;border-radius:var(--radius-lg) var(--radius-lg) 0 0;
+}
+.install-hint i{font-size:20px;color:#FFD166;flex-shrink:0}
+.install-hint button{margin-left:auto;background:rgba(255,255,255,0.15);border-radius:var(--radius-pill);padding:8px 12px;font-size:13px;font-weight:700;flex-shrink:0}
+
+@media (min-width:481px){
+  .app{box-shadow:0 0 60px rgba(0,0,0,0.08);border-radius:24px;margin:16px auto;min-height:calc(100vh - 32px)}
+}
+</style>
+</head>
+<body>
+<h1 class="sr-only">IELTS Buddy — friendly, big-button IELTS practice app with AI scoring</h1>
+<div class="app" id="app">
+<div class="statusbar"></div>
+
+<!-- ============ HOME ============ -->
+<div class="screen active" id="s-home">
+  <div class="topbar">
+    <div class="topbar-title">IELTS Buddy</div>
+    <button class="icon-btn" aria-label="How to use this app" onclick="showHelp()"><i class="ti ti-help-circle" aria-hidden="true"></i></button>
+  </div>
+
+  <div class="mascot-card">
+    <div class="mascot-emoji-wrap" aria-hidden="true">🦉</div>
+    <div class="mascot-title">Hi! Ready to practise English?</div>
+    <div class="mascot-sub">Pick a level and a skill below. Big easy buttons — just tap what you want!</div>
+  </div>
+
+  <div class="section-head"><div class="section-num">1</div><div class="section-title">Pick how hard</div></div>
+  <div class="diff-row" id="diff-row">
+    <button class="diff-card easy" data-diff="easy" onclick="pickDiff('easy',this)">
+      <span class="diff-emoji" aria-hidden="true">🌱</span>
+      <span class="diff-name">Easy</span>
+      <span class="diff-sub">Band 4–5.5</span>
+    </button>
+    <button class="diff-card medium" data-diff="medium" onclick="pickDiff('medium',this)">
+      <span class="diff-emoji" aria-hidden="true">🔥</span>
+      <span class="diff-name">Medium</span>
+      <span class="diff-sub">Band 5.5–7</span>
+    </button>
+    <button class="diff-card hard" data-diff="hard" onclick="pickDiff('hard',this)">
+      <span class="diff-emoji" aria-hidden="true">⚡</span>
+      <span class="diff-name">Hard</span>
+      <span class="diff-sub">Band 7–9</span>
+    </button>
+  </div>
+
+  <div class="section-head"><div class="section-num">2</div><div class="section-title">Pick a skill</div></div>
+  <div class="mod-grid">
+    <button class="mod-card" data-mod="reading" onclick="pickMod('reading',this)">
+      <div class="mod-emoji-circle" aria-hidden="true">📖</div>
+      <div class="mod-name">Reading</div>
+      <div class="mod-time"><i class="ti ti-clock" aria-hidden="true"></i> 10 min</div>
+    </button>
+    <button class="mod-card" data-mod="listening" onclick="pickMod('listening',this)">
+      <div class="mod-emoji-circle" aria-hidden="true">🎧</div>
+      <div class="mod-name">Listening</div>
+      <div class="mod-time"><i class="ti ti-clock" aria-hidden="true"></i> 10 min</div>
+    </button>
+    <button class="mod-card" data-mod="writing" onclick="pickMod('writing',this)">
+      <div class="mod-emoji-circle" aria-hidden="true">✏️</div>
+      <div class="mod-name">Writing</div>
+      <div class="mod-time"><i class="ti ti-clock" aria-hidden="true"></i> 40 min</div>
+    </button>
+    <button class="mod-card" data-mod="speaking" onclick="pickMod('speaking',this)">
+      <div class="mod-emoji-circle" aria-hidden="true">🎤</div>
+      <div class="mod-name">Speaking</div>
+      <div class="mod-time"><i class="ti ti-clock" aria-hidden="true"></i> 3 min</div>
+    </button>
+  </div>
+
+  <button class="big-btn" id="start-btn" disabled onclick="beginTest()">
+    <i class="ti ti-player-play-filled" style="font-size:18px" aria-hidden="true"></i>
+    <span id="start-btn-text">Pick a level and a skill</span>
+  </button>
+
+  <div class="helper-strip">
+    <i class="ti ti-bulb" aria-hidden="true"></i>
+    <span>Grown-ups: tap the question mark at the top for a quick how-to-use guide.</span>
+  </div>
+</div>
+
+<!-- ============ HELP ============ -->
+<div class="screen" id="s-help">
+  <div class="topbar">
+    <button class="icon-btn" aria-label="Back" onclick="showScreen('s-home')"><i class="ti ti-arrow-left" aria-hidden="true"></i></button>
+    <div class="topbar-title">How to use this app</div>
+  </div>
+  <div class="test-scroll">
+    <div class="fb-card">
+      <div class="fb-section">
+        <div class="fb-label"><i class="ti ti-circle-number-1" aria-hidden="true"></i> Step one</div>
+        <div class="fb-text">Tap a level: Easy, Medium, or Hard. The card you pick gets a coloured border.</div>
+      </div>
+      <div class="fb-section">
+        <div class="fb-label"><i class="ti ti-circle-number-2" aria-hidden="true"></i> Step two</div>
+        <div class="fb-text">Tap a skill: Reading, Listening, Writing, or Speaking.</div>
+      </div>
+      <div class="fb-section">
+        <div class="fb-label"><i class="ti ti-circle-number-3" aria-hidden="true"></i> Step three</div>
+        <div class="fb-text">Tap the big green "Start" button at the bottom.</div>
+      </div>
+      <div class="fb-section">
+        <div class="fb-label"><i class="ti ti-circle-number-4" aria-hidden="true"></i> Step four</div>
+        <div class="fb-text">Answer the questions, write, or speak (type what you'd say). A clock counts down at the top — don't worry if it runs out, the app submits for you automatically.</div>
+      </div>
+      <div class="fb-section">
+        <div class="fb-label"><i class="ti ti-circle-number-5" aria-hidden="true"></i> Step five</div>
+        <div class="fb-text">After you finish, an AI examiner reads your answers and gives a score with friendly tips on what to do better next time.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TEST ============ -->
+<div class="screen" id="s-test">
+  <div class="test-header">
+    <div class="test-meta-row">
+      <button class="icon-btn" style="width:40px;height:40px;font-size:18px" aria-label="Quit and go home" onclick="confirmQuit()"><i class="ti ti-x" aria-hidden="true"></i></button>
+      <span class="pill pill-blue" id="tb-mod">Reading</span>
+      <span class="pill" id="tb-diff" style="background:#EFEAE0;color:var(--ink-soft)">Easy</span>
+      <div class="timer-pill" id="timer"><i class="ti ti-clock" aria-hidden="true" style="font-size:14px"></i><span id="tval">10:00</span></div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="pfill" style="width:0%"></div></div>
+    <div class="q-num" id="tb-qnum" style="margin-bottom:4px"></div>
+  </div>
+  <div class="test-scroll" id="test-body"></div>
+</div>
+
+<!-- ============ SCORING ============ -->
+<div class="screen" id="s-scoring">
+  <div class="scoring-wrap">
+    <div class="score-mascot" aria-hidden="true">🦉</div>
+    <h2>Marking your work…</h2>
+    <p>Your friendly AI examiner is checking everything carefully</p>
+    <div class="score-steps">
+      <div class="step-pill active" id="sp1"><i class="ti ti-checklist" aria-hidden="true"></i> Checking your answers</div>
+      <div class="step-pill" id="sp2"><i class="ti ti-ruler-2" aria-hidden="true"></i> Working out the score</div>
+      <div class="step-pill" id="sp3"><i class="ti ti-message-2" aria-hidden="true"></i> Writing friendly tips</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ RESULTS ============ -->
+<div class="screen" id="s-results">
+  <div class="topbar">
+    <div class="topbar-title">Your results</div>
+  </div>
+  <div class="res-scroll">
+    <div class="res-header">
+      <span class="pill pill-blue" id="res-mod-badge"></span>
+      <span class="pill" id="res-diff-badge" style="background:#EFEAE0;color:var(--ink-soft)"></span>
+    </div>
+    <div class="band-hero">
+      <div class="band-emoji" id="r-emoji" aria-hidden="true">🎉</div>
+      <div class="band-num" id="r-band">—</div>
+      <div class="band-lbl">Your band score</div>
+      <div class="band-level" id="r-level"></div>
+      <div class="band-note" id="r-note"></div>
+    </div>
+    <div class="crit-grid" id="r-crit"></div>
+    <div class="fb-card" id="r-fb"></div>
+    <div class="res-actions">
+      <button class="nbtn" onclick="goHome()"><i class="ti ti-home" style="font-size:17px" aria-hidden="true"></i> Home</button>
+      <button class="nbtn primary" onclick="retake()"><i class="ti ti-refresh" style="font-size:17px" aria-hidden="true"></i> Try again</button>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+const DB = {
+  reading:{
+    easy:{
+      title:"Urban gardening",
+      passage:`Urban gardening has become increasingly popular in cities around the world. People are growing vegetables, fruits, and herbs in small spaces such as balconies, rooftops, and community gardens. This trend is partly due to a growing interest in fresh, locally grown food and a desire to connect with nature in urban environments.\n\nCommunity gardens are shared spaces where many individuals work together to grow food. These gardens often bring neighbours together, creating a sense of community. Studies show that people who participate in community gardening report lower levels of stress and improved mental wellbeing.\n\nHowever, urban gardening also faces challenges. City soil can be contaminated with pollutants, making it unsafe for growing food directly in the ground. Raised beds with clean soil are often used as a solution. Access to water and sunlight can also be limited in dense city environments. Despite these challenges, many people find urban gardening to be a rewarding and sustainable activity.`,
+      qs:[
+        {q:"What spaces do urban gardeners typically use?",opts:["Large farms","Balconies, rooftops, and community gardens","Rivers and lakes","Shopping centres"],a:1},
+        {q:"According to the passage, what do studies show about community gardeners?",opts:["They eat more vegetables","They exercise more often","They report lower stress and better wellbeing","They earn more money"],a:2},
+        {q:"Why are raised beds recommended in cities?",opts:["They look nicer","City soil may be contaminated","They need less water","They grow food faster"],a:1},
+        {q:"What does 'locally grown food' mean in context?",opts:["Food imported cheaply","Food grown near where people live","Food from supermarkets","Organic food"],a:1},
+        {q:"Which best describes the tone of the passage?",opts:["Critical and negative","Balanced and informative","Humorous and light","Formal and scientific"],a:1},
+        {q:"What is one challenge mentioned for urban gardeners?",opts:["Too many volunteers","Limited sunlight and water access","Expensive equipment","Lack of interest"],a:1}
+      ]
+    },
+    medium:{
+      title:"The psychology of decision fatigue",
+      passage:`Decision fatigue refers to the deteriorating quality of decisions made by an individual after a long session of decision-making. The phenomenon was first identified through studies of judicial parole hearings, which revealed that judges granted parole more often in the morning than in the afternoon — not because of case merit, but because of mental exhaustion.\n\nThe brain, it appears, has a finite amount of decision-making energy. As individuals make more choices throughout the day, their ability to weigh options rationally diminishes. This leads to one of two outcomes: impulsive choices, where individuals select the easiest or most immediately gratifying option, or decision avoidance, where people default to inaction.\n\nRetailers have long exploited this psychological phenomenon. Supermarkets place candy and impulse items near checkout counters, knowing that shoppers' willpower is typically depleted by the time they reach the end of their shopping trip. Online retailers use similar tactics with strategically timed promotional pop-ups.\n\nStrategies to counter decision fatigue include simplifying daily routines — as practised famously by Barack Obama and Steve Jobs, who wore near-identical clothing each day to reduce trivial decisions — as well as scheduling important decisions for the morning and delegating minor choices where possible.`,
+      qs:[
+        {q:"What was the key finding from the judicial parole study?",opts:["Judges were biased against criminals","Parole was granted more in mornings due to mental energy, not case merit","Afternoon hearings were more fair","Morning judges were stricter"],a:1},
+        {q:"Which two outcomes does decision fatigue lead to, according to the passage?",opts:["Depression and anxiety","Impulsive choices and decision avoidance","Better decisions and clarity","Creativity and focus"],a:1},
+        {q:"Why do supermarkets place candy near checkouts?",opts:["Candy is bulky to stock elsewhere","Shoppers' willpower is depleted by then","Candy sells more in bright light","It is easier for cashiers"],a:1},
+        {q:"What strategy did Obama and Jobs reportedly use?",opts:["Meditated every morning","Hired personal shoppers","Wore near-identical clothing to reduce trivial decisions","Avoided all decisions before noon"],a:2},
+        {q:"The word 'depleted' in the final paragraph is closest in meaning to:",opts:["Strengthened","Distracted","Exhausted/used up","Replaced"],a:2},
+        {q:"What is the main purpose of this passage?",opts:["To criticise retail industry practices","To explain and give context to decision fatigue","To advise people to make fewer decisions","To praise famous decision-makers"],a:1}
+      ]
+    },
+    hard:{
+      title:"The paradox of biodiversity loss in managed landscapes",
+      passage:`Contemporary conservation discourse has increasingly grappled with a counterintuitive phenomenon: intensively managed agricultural landscapes sometimes harbour greater species richness than nominally 'protected' natural reserves. This paradox arises from the intermediate disturbance hypothesis, which posits that moderate levels of ecological perturbation prevent any single species from dominating a habitat, thereby creating conditions amenable to coexistence among diverse organisms.\n\nTraditional conservation frameworks have long privileged the preservation of large, contiguous wilderness areas on the assumption that species diversity scales predictably with habitat area. Empirical data, however, complicate this narrative. Research in European farmland landscapes has demonstrated that heterogeneous agricultural mosaics — comprising arable fields, hedgerows, meadows, and riparian margins — can sustain butterfly and bird assemblages comparable in richness to nature reserves, provided that the mosaic is sufficiently complex and management intensity remains below critical thresholds.\n\nNonetheless, it would be reductive to conflate species richness with ecological integrity. Managed landscapes typically support generalist and disturbance-tolerant species while suppressing specialist taxa dependent on stable, undisturbed conditions. The cryptic decline of habitat specialists — less perceptible than the wholesale disappearance of ecosystems — represents what some ecologists have termed a 'silent biodiversity crisis.'\n\nPolicymakers navigating this complexity face the challenge of designing instruments that reward not merely the quantity of species supported by a given land use but the functional and phylogenetic diversity that underpins ecosystem resilience. Agri-environment schemes in the European Union have begun incorporating such nuanced metrics, though their efficacy remains contested.`,
+      qs:[
+        {q:"According to the intermediate disturbance hypothesis, what prevents single-species dominance?",opts:["Complete absence of human activity","Moderate levels of ecological disturbance","Large contiguous protected areas","Strict enforcement of conservation law"],a:1},
+        {q:"What does the research on European farmland landscapes suggest about heterogeneous agricultural mosaics?",opts:["They are inferior to natural reserves in all respects","They can support species richness comparable to nature reserves under certain conditions","They always outperform nature reserves","They only benefit bird species"],a:1},
+        {q:"What does the author mean by a 'silent biodiversity crisis'?",opts:["A crisis that scientists refuse to discuss","The gradual decline of habitat specialists that is less visible than ecosystem collapse","Noise pollution destroying habitats","Loss of species that make no sound"],a:1},
+        {q:"Why does the author say it would be 'reductive' to equate species richness with ecological integrity?",opts:["Species richness is an unreliable metric","Managed landscapes favour generalists, masking the decline of specialists","There are too many species to count accurately","Ecological integrity is impossible to measure"],a:1},
+        {q:"The phrase 'phylogenetic diversity' most likely refers to:",opts:["The variety of different food sources in an ecosystem","Diversity that reflects evolutionary relationships among species","The number of species in a given area","Diversity that is visible to the naked eye"],a:1},
+        {q:"Which best describes the author's stance on agri-environment schemes?",opts:["Strongly supportive","Strongly critical","Cautiously acknowledging with reservations","Completely dismissive"],a:2}
+      ]
+    }
+  },
+  listening:{
+    easy:{
+      title:"Welcome to Sundale Library",
+      passage:`Good afternoon, everyone. Welcome to Sundale Public Library. My name is Helen, and I'm the head librarian. I'll give you a short introduction to our services.\n\nThe library is open Monday to Saturday, from nine in the morning until seven in the evening. On Sundays, we open at ten and close at four. We are closed on public holidays.\n\nWe have a large collection of books, magazines, and DVDs. You can borrow up to six items at a time, and most items can be kept for three weeks. DVDs can only be borrowed for one week. If you need more time, you can renew your items online or by calling us.\n\nWe also offer free Wi-Fi throughout the building. If you need to print documents, our self-service printers are on the ground floor. Printing costs ten pence per page for black and white, and twenty-five pence per page for colour.\n\nFor children, we have a dedicated reading room on the first floor, with story time sessions every Tuesday and Thursday at eleven in the morning. These sessions are free, and no booking is required.\n\nIf you have any questions, please visit the information desk near the main entrance. Thank you for visiting Sundale Library.`,
+      qs:[
+        {q:"What time does the library close on Sundays?",opts:["7pm","6pm","4pm","5pm"],a:2},
+        {q:"How long can you borrow DVDs?",opts:["Three weeks","Two weeks","One week","Five days"],a:2},
+        {q:"Where are the self-service printers located?",opts:["First floor","Second floor","Ground floor","Basement"],a:2},
+        {q:"How much does colour printing cost per page?",opts:["10p","15p","20p","25p"],a:3},
+        {q:"When are the children's story time sessions held?",opts:["Monday and Wednesday","Tuesday and Thursday","Friday and Saturday","Every day"],a:1},
+        {q:"Where is the information desk located?",opts:["Near the printers","On the first floor","Near the main entrance","In the children's room"],a:2}
+      ]
+    },
+    medium:{
+      title:"Discussion about renewable energy careers",
+      passage:`Interviewer: Today I'm speaking with Dr. Amara Osei, a career advisor specialising in the renewable energy sector. Dr. Osei, what roles are most in demand right now?\n\nDr. Osei: The fastest-growing areas are solar panel installation, wind turbine maintenance, and energy auditing. What's interesting is that many of these roles don't require a traditional university degree — vocational qualifications and apprenticeships are highly valued by employers.\n\nInterviewer: What skills do employers prioritise?\n\nDr. Osei: Technical skills are obviously important, but employers consistently tell me that problem-solving ability and communication skills are equally critical, especially for roles that involve working with clients or local communities. A lot of renewable projects face public opposition, so the ability to explain technical concepts clearly can be a real differentiator.\n\nInterviewer: What about salaries? Is it competitive with traditional energy sectors?\n\nDr. Osei: Salaries vary widely by role and region. Entry-level positions in installation typically start around twenty-five thousand pounds in the UK. More specialised roles — like energy systems engineers or grid integration specialists — can command sixty to eighty thousand. The trajectory is upward as governments commit to net-zero targets, so the long-term outlook is very promising.\n\nInterviewer: Any advice for someone just starting out?\n\nDr. Osei: Start with a broad foundation — physics, mathematics, and environmental science. Then specialise. And don't underestimate networking: many jobs in this sector are filled through professional connections rather than advertised positions.`,
+      qs:[
+        {q:"Which of the following is NOT mentioned as a fast-growing renewable energy role?",opts:["Solar panel installation","Wind turbine maintenance","Nuclear engineering","Energy auditing"],a:2},
+        {q:"What does Dr. Osei say about degrees in this sector?",opts:["A degree is always required","Vocational qualifications and apprenticeships are highly valued","Only PhDs are relevant","Online courses are not recognised"],a:1},
+        {q:"Why does Dr. Osei say communication skills are critical?",opts:["Clients need detailed technical reports","Renewable projects often face public opposition","Most work is done remotely","Team meetings are frequent"],a:1},
+        {q:"What is the approximate salary range for specialised roles like grid integration specialists?",opts:["£25,000–£35,000","£40,000–£55,000","£60,000–£80,000","£100,000+"],a:2},
+        {q:"How does Dr. Osei say many jobs in the sector are filled?",opts:["Through online job boards","Via professional connections rather than advertised positions","Only through university recruitment","Through government schemes"],a:1},
+        {q:"What foundation subjects does Dr. Osei recommend?",opts:["Business, law, and economics","Physics, mathematics, and environmental science","Chemistry, biology, and geography","IT, engineering, and finance"],a:1}
+      ]
+    },
+    hard:{
+      title:"Lecture excerpt: The epistemology of algorithmic decision-making",
+      passage:`What I want to address today is a tension that sits at the heart of contemporary computational governance — namely, the conflict between the perceived objectivity of algorithmic systems and the deeply subjective assumptions embedded within them.\n\nWhen institutions deploy algorithms to make or inform consequential decisions — in credit scoring, predictive policing, hiring, or medical triage — there is often an implicit epistemological claim: that the output of a trained model is more reliable, more impartial, than human judgement. This claim deserves rigorous scrutiny.\n\nMachine learning models, at their core, identify statistical correlations in historical data. The problem is that historical data encodes existing social inequalities. A model trained on historical hiring decisions will learn to replicate patterns that may systematically disadvantage candidates from underrepresented groups — not because of an explicit bias in the algorithm itself, but because the training data reflects discriminatory practices that preceded it. This is what scholars call 'laundered bias' — prejudice that passes through a technical process and emerges apparently sanitised, yet structurally unchanged.\n\nFurthermore, the opacity of complex models — particularly deep neural networks — creates a significant accountability deficit. When an individual is denied a loan or flagged as a security risk, who bears responsibility for that decision? The developer? The deploying institution? The training data? This diffusion of accountability is not merely a practical problem; it represents a fundamental challenge to liberal democratic norms of transparency and due process.\n\nCritically, I would argue that the solution is not the abandonment of algorithmic tools — they offer genuine efficiency gains — but rather the development of what I term 'epistemic governance': institutional frameworks that require documentation of model assumptions, regular auditing for disparate impact, and meaningful mechanisms for contestation by affected individuals.`,
+      qs:[
+        {q:"What does the speaker mean by 'laundered bias'?",opts:["Bias that is deliberately introduced by developers","Prejudice that passes through a technical process and appears neutral but remains structurally intact","Bias that is removed during training","Bias found only in financial algorithms"],a:1},
+        {q:"Why does the speaker say historical data is problematic for machine learning?",opts:["It is too old to be relevant","It encodes existing social inequalities","It is too large to process efficiently","It contains deliberate errors"],a:1},
+        {q:"What does 'opacity' refer to in the context of complex models?",opts:["Models that are visually difficult to read","The difficulty of understanding how neural networks reach decisions","The financial cost of AI systems","The speed at which models process data"],a:1},
+        {q:"According to the speaker, what does the diffusion of accountability challenge?",opts:["The profitability of tech companies","Liberal democratic norms of transparency and due process","The speed of algorithmic decision-making","Mathematical accuracy of models"],a:1},
+        {q:"What does the speaker propose as a solution?",opts:["Banning all algorithmic decision-making","Replacing human judgment entirely with AI","Developing 'epistemic governance' with auditing and contestation mechanisms","Creating a global AI regulator"],a:2},
+        {q:"Which best describes the speaker's overall position on algorithmic tools?",opts:["Completely opposed to their use","Uncritically enthusiastic","Pragmatically critical — acknowledging benefits while demanding accountability","Indifferent to their application"],a:2}
+      ]
+    }
+  },
+  writing:{
+    easy:{task:"Some people think children should spend all their free time studying. Others believe free time should be used for play and hobbies. Discuss both views and give your own opinion.\n\nWrite at least 250 words.",minWords:250},
+    medium:{task:"In many countries, the gap between rich and poor is widening. Some people argue that economic growth is the best solution. Others believe that direct government intervention is necessary. Discuss both views and give your own opinion.\n\nWrite at least 250 words.",minWords:250},
+    hard:{task:"'The increasing use of artificial intelligence in public services such as healthcare, education, and law enforcement raises fundamental questions about accountability, equity, and the nature of human expertise.' To what extent do you agree with this statement? Support your argument with relevant examples and consider counterarguments.\n\nWrite at least 280 words.",minWords:280}
+  },
+  speaking:{
+    easy:{title:"Describe a meal you enjoy cooking",points:["What the meal is","What ingredients you use","How you learned to cook it","Why you enjoy making it"],note:"You have 1 minute to prepare. Speak for 1–2 minutes."},
+    medium:{title:"Describe a time when you had to adapt quickly to an unexpected change",points:["What the change was","How you felt at first","What steps you took to adapt","What you learned from the experience"],note:"You have 1 minute to prepare. Speak for 1–2 minutes. Use specific details."},
+    hard:{title:"Describe a situation in which you had to challenge a widely-held belief or assumption",points:["What the belief or assumption was","Why you decided to question it","How you communicated your alternative view","What impact, if any, your challenge had"],note:"Speak for up to 2 minutes. Demonstrate range of vocabulary, complex grammatical structures, and well-organised argument."}
+  }
+};
+
+let selDiff=null,selMod=null,modData=null,tInterval=null,timeLeft=0;
+let curQ=0,answers=[],wText='',spText='',ttsUtter=null,ttsPlaying=false;
+
+const mNames={reading:'Reading',listening:'Listening',writing:'Writing',speaking:'Speaking'};
+const dNames={easy:'Easy',medium:'Medium',hard:'Hard'};
+const dBadgeColor={easy:'background:#E5F7EC;color:#1F7A45',medium:'background:#FDF1DE;color:#A8650F',hard:'background:#FCEAEA;color:#A33330'};
+
+function showHelp(){showScreen('s-help');}
+
+function pickDiff(d,el){
+  selDiff=d;
+  document.querySelectorAll('.diff-card').forEach(c=>c.classList.remove('sel-easy','sel-medium','sel-hard'));
+  el.classList.add('sel-'+d);
+  checkReady();
+}
+function pickMod(m,el){
+  selMod=m;
+  document.querySelectorAll('.mod-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  checkReady();
+}
+function checkReady(){
+  const btn=document.getElementById('start-btn');
+  const txt=document.getElementById('start-btn-text');
+  if(selDiff&&selMod){
+    btn.disabled=false;
+    btn.classList.add('ready');
+    txt.textContent=`Start ${mNames[selMod]} · ${dNames[selDiff]}`;
+  } else {
+    btn.disabled=true;
+    btn.classList.remove('ready');
+    txt.textContent = !selDiff && !selMod ? 'Pick a level and a skill' : (!selDiff ? 'Now pick a level' : 'Now pick a skill');
+  }
+}
+
+function beginTest(){
+  if(!selDiff||!selMod)return;
+  modData=DB[selMod][selDiff];
+  curQ=0;answers=[];wText='';spText='';
+  stopTTS();
+
+  document.getElementById('tb-mod').textContent=mNames[selMod];
+  document.getElementById('tb-diff').textContent=dNames[selDiff];
+  document.getElementById('tb-diff').style.cssText=dBadgeColor[selDiff]+';font-family:var(--font-display);font-weight:700';
+
+  const times={reading:600,listening:600,writing:2400,speaking:180};
+  timeLeft=times[selMod];
+  showScreen('s-test');
+  clearInterval(tInterval);
+  updateTimerDisplay();
+  tInterval=setInterval(()=>{
+    timeLeft--;
+    updateTimerDisplay();
+    if(timeLeft<=0){clearInterval(tInterval);doSubmit();}
+  },1000);
+  renderTest();
+}
+
+function updateTimerDisplay(){
+  const m=Math.floor(timeLeft/60),s=timeLeft%60;
+  document.getElementById('tval').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  const el=document.getElementById('timer');
+  el.classList.remove('warn','danger');
+  if(timeLeft<=60)el.classList.add('danger');
+  else if(timeLeft<=120)el.classList.add('warn');
+}
+
+function confirmQuit(){
+  clearInterval(tInterval);
+  if(confirm("Stop this practice and go back home? Your answers so far won't be saved.")){
+    goHome();
+  } else if(timeLeft>0){
+    tInterval=setInterval(()=>{
+      timeLeft--;
+      updateTimerDisplay();
+      if(timeLeft<=0){clearInterval(tInterval);doSubmit();}
+    },1000);
+  }
+}
+
+function renderTest(){
+  const body=document.getElementById('test-body');
+  if(selMod==='writing'){renderWriting(body);}
+  else if(selMod==='speaking'){renderSpeaking(body);}
+  else{renderMCQ(body);}
+}
+
+function renderMCQ(body){
+  const qs=modData.qs,q=qs[curQ],total=qs.length;
+  document.getElementById('pfill').style.width=((curQ/total)*100)+'%';
+  document.getElementById('tb-qnum').textContent=`Question ${curQ+1} of ${total}`;
+
+  let passHtml='';
+  if(selMod==='listening'){
+    passHtml=`<div class="tts-bar">
+      <button class="tts-btn" id="tts-play-btn" onclick="toggleTTS()" aria-label="Play audio">
+        <i class="ti ti-player-play-filled" id="tts-icon" style="font-size:14px" aria-hidden="true"></i> Listen
+      </button>
+      <div class="wave" id="tts-wave" style="display:none" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="tts-info" id="tts-status">Tap Listen to hear it read aloud</div>
+      <div class="tts-speed"><select id="tts-rate" onchange="updateTTSRate()" aria-label="Playback speed">
+        <option value="0.8">0.8×</option>
+        <option value="1" selected>1.0×</option>
+        <option value="1.2">1.2×</option>
+      </select></div>
+    </div>
+    <div class="passage-card"><h4>${modData.title}</h4>${modData.passage.replace(/\n\n/g,'</p><p style="margin-top:10px">').replace(/\n/g,'<br>')}</div>`;
+  } else {
+    passHtml=`<div class="passage-card"><h4>${modData.title}</h4>${modData.passage.replace(/\n\n/g,'</p><p style="margin-top:10px">').replace(/\n/g,'<br>')}</div>`;
+  }
+
+  const opts=q.opts.map((o,i)=>{
+    let cls='opt';
+    if(answers[curQ]===i)cls+=' sel';
+    return `<button class="${cls}" onclick="pickOpt(${i})" type="button"><span class="opt-ltr">${'ABCD'[i]}</span><span>${o}</span></button>`;
+  }).join('');
+
+  const prevBtn=curQ>0?`<button class="nbtn" onclick="prevQ()"><i class="ti ti-arrow-left" style="font-size:16px" aria-hidden="true"></i> Back</button>`:'';
+  const nextBtn=curQ<total-1
+    ?`<button class="nbtn primary" onclick="nextQ()">Next <i class="ti ti-arrow-right" style="font-size:16px" aria-hidden="true"></i></button>`
+    :`<button class="nbtn primary" onclick="doSubmit()"><i class="ti ti-send" style="font-size:16px" aria-hidden="true"></i> Finish</button>`;
+
+  body.innerHTML=`${passHtml}<div class="q-num">Question ${curQ+1} of ${total}</div><div class="q-text">${q.q}</div><div class="opts" id="opts-wrap">${opts}</div><div class="nav-row">${prevBtn}${nextBtn}</div>`;
+}
+
+function pickOpt(i){
+  answers[curQ]=i;
+  document.querySelectorAll('#opts-wrap .opt').forEach((el,idx)=>{
+    el.classList.toggle('sel',idx===i);
+  });
+}
+function prevQ(){if(curQ>0){curQ--;stopTTS();renderMCQ(document.getElementById('test-body'));}}
+function nextQ(){curQ++;stopTTS();renderMCQ(document.getElementById('test-body'));}
+
+function toggleTTS(){
+  if(ttsPlaying){stopTTS();return;}
+  startTTS();
+}
+function startTTS(){
+  stopTTS();
+  if(!window.speechSynthesis)return;
+  const rate=parseFloat(document.getElementById('tts-rate')?.value||1);
+  ttsUtter=new SpeechSynthesisUtterance(modData.passage);
+  ttsUtter.rate=rate;
+  ttsUtter.lang='en-GB';
+  ttsUtter.onstart=()=>{
+    ttsPlaying=true;
+    const btn=document.getElementById('tts-play-btn');
+    const wave=document.getElementById('tts-wave');
+    const status=document.getElementById('tts-status');
+    if(btn){btn.innerHTML='<i class="ti ti-player-pause-filled" style="font-size:14px" aria-hidden="true"></i> Pause';btn.classList.add('playing');}
+    if(wave)wave.style.display='flex';
+    if(status)status.textContent='Playing…';
+  };
+  ttsUtter.onend=ttsUtter.onerror=()=>{
+    ttsPlaying=false;
+    const btn=document.getElementById('tts-play-btn');
+    const wave=document.getElementById('tts-wave');
+    const status=document.getElementById('tts-status');
+    if(btn){btn.innerHTML='<i class="ti ti-player-play-filled" style="font-size:14px" aria-hidden="true"></i> Listen again';btn.classList.remove('playing');}
+    if(wave)wave.style.display='none';
+    if(status)status.textContent='Done! Tap to hear again';
+  };
+  window.speechSynthesis.speak(ttsUtter);
+}
+function stopTTS(){
+  if(window.speechSynthesis)window.speechSynthesis.cancel();
+  ttsPlaying=false;
+}
+function updateTTSRate(){
+  if(ttsPlaying){stopTTS();startTTS();}
+}
+
+function renderWriting(body){
+  const d=modData;
+  document.getElementById('pfill').style.width='50%';
+  document.getElementById('tb-qnum').textContent='Writing task';
+  body.innerHTML=`<div class="write-task"><div class="task-label">Your essay topic</div>${d.task.replace(/\n/g,'<br>')}</div>
+  <textarea id="wta" placeholder="Start writing here…" style="min-height:240px" oninput="updateWC()">${wText}</textarea>
+  <div class="wc-row"><span class="wc-num" id="wcn" style="color:var(--ink-faint)">0 words</span><span class="wc-req">Aim for at least ${d.minWords}</span></div>
+  <div class="nav-row" style="margin-top:0"><button class="nbtn primary" onclick="submitWriting()"><i class="ti ti-send" style="font-size:16px" aria-hidden="true"></i> Finish</button></div>`;
+  if(wText)updateWC();
+}
+function updateWC(){
+  const txt=document.getElementById('wta').value;
+  wText=txt;
+  const wc=txt.trim()?txt.trim().split(/\s+/).length:0;
+  const el=document.getElementById('wcn');
+  el.textContent=`${wc} words`;
+  const min=modData.minWords;
+  el.style.color=wc>=min?'#1F7A45':wc>=min*0.8?'#A8650F':'var(--ink-faint)';
+}
+function submitWriting(){wText=document.getElementById('wta').value;doSubmit();}
+
+function renderSpeaking(body){
+  const d=modData;
+  document.getElementById('pfill').style.width='50%';
+  document.getElementById('tb-qnum').textContent='Speaking task';
+  const pts=d.points.map(p=>`<li>${p}</li>`).join('');
+  body.innerHTML=`<div class="speak-cue"><div class="cue-head">${d.title}</div><p style="font-size:13px;color:var(--ink-faint);margin-bottom:10px;font-weight:600">Talk about:</p><ul class="cue-pts">${pts}</ul><div class="cue-note">${d.note}</div></div>
+  <textarea id="spa" placeholder="Type what you would say out loud…" style="min-height:180px" oninput="spText=this.value">${spText}</textarea>
+  <div class="nav-row" style="margin-top:16px"><button class="nbtn primary" onclick="spText=document.getElementById('spa').value;doSubmit()"><i class="ti ti-send" style="font-size:16px" aria-hidden="true"></i> Finish</button></div>`;
+}
+
+function doSubmit(){
+  clearInterval(tInterval);stopTTS();
+  showScreen('s-scoring');
+  animateSteps();
+  scoreWithAI();
+}
+
+function animateSteps(){
+  const steps=['sp1','sp2','sp3'];
+  let i=1;
+  document.getElementById('sp1').classList.remove('active');
+  document.getElementById('sp1').classList.add('done');
+  document.getElementById('sp2').classList.remove('active','done');
+  document.getElementById('sp3').classList.remove('active','done');
+  const iv=setInterval(()=>{
+    if(i<steps.length){
+      document.getElementById(steps[i-1]).classList.add('done');
+      document.getElementById(steps[i-1]).classList.remove('active');
+      document.getElementById(steps[i]).classList.add('active');
+      i++;
+    } else clearInterval(iv);
+  },1100);
+}
+
+async function scoreWithAI(){
+  const diffLabels={easy:'Foundation (Band 4–5.5)',medium:'Intermediate (Band 5.5–7)',hard:'Advanced (Band 7–9)'};
+  let prompt='';
+
+  if(selMod==='reading'||selMod==='listening'){
+    const qs=modData.qs;let correct=0;
+    const breakdown=qs.map((q,i)=>{
+      const ua=answers[i]!==undefined?q.opts[answers[i]]:'Not answered';
+      const ca=q.opts[q.a];
+      const ok=answers[i]===q.a;
+      if(ok)correct++;
+      return `Q${i+1}: "${q.q}"\nUser: ${ua} | Correct: ${ca} | ${ok?'✓':'✗'}`;
+    }).join('\n');
+    prompt=`You are a warm, encouraging IELTS examiner who is also great at talking to learners of all ages, including children. A student completed an IELTS ${selMod==='reading'?'Academic Reading':'Listening'} practice test at ${diffLabels[selDiff]} difficulty. They scored ${correct}/${qs.length}.
+
+Results:
+${breakdown}
+
+Provide an IELTS band score using this conversion for ${qs.length} questions: 6/6=8.5, 5/6=7.5, 4/6=6.5, 3/6=5.5, 2/6=4.5, 1/6=3.5, 0/6=3.0. Adjust slightly for question difficulty level.
+
+Write feedback and tips in simple, warm, encouraging language that a young learner (and an adult) would both feel good reading — celebrate what went right before mentioning what to improve. Avoid jargon. Respond ONLY in JSON (no markdown, no preamble):
+{"band":7.5,"level":"Good User","note":"Able to handle complex language in most situations","criteria":[{"name":"Comprehension accuracy","score":7.5},{"name":"Inference & deduction","score":7.0}],"feedback":"2-3 short, warm sentences about performance, what was answered correctly and where mistakes were made.","tips":"3 numbered tips as a single string with \\n between each, e.g. 1. Tip one\\n2. Tip two\\n3. Tip three"}`;
+
+  } else if(selMod==='writing'){
+    prompt=`You are a warm, encouraging IELTS examiner who is also great at talking to learners of all ages, including children. Evaluate this Writing Task 2 essay at ${diffLabels[selDiff]} difficulty level.
+
+Prompt: "${modData.task}"
+
+Essay:
+"${wText}"
+
+Score using all 4 official criteria. Write feedback and tips in simple, warm, encouraging language — celebrate strengths before suggesting improvements, avoid jargon. Respond ONLY in JSON (no markdown, no preamble):
+{"band":6.5,"level":"Competent User","note":"Effective in most situations despite some inaccuracies","criteria":[{"name":"Task achievement","score":6.5},{"name":"Coherence & cohesion","score":6.5},{"name":"Lexical resource","score":6.0},{"name":"Grammatical range","score":7.0}],"feedback":"3-4 short, warm sentences covering argument quality, structure, vocabulary, and grammar.","tips":"3 specific, actionable, friendly improvement tips as a single string with \\n between each, e.g. 1. Tip\\n2. Tip\\n3. Tip"}`;
+
+  } else if(selMod==='speaking'){
+    prompt=`You are a warm, encouraging IELTS examiner who is also great at talking to learners of all ages, including children. Evaluate this Speaking Part 2 written response at ${diffLabels[selDiff]} difficulty.
+
+Cue card: "${modData.title}"
+Bullet points: ${modData.points.join('; ')}
+
+Response: "${spText}"
+
+Score using IELTS Speaking criteria. Write feedback and tips in simple, warm, encouraging language — celebrate strengths before suggesting improvements, avoid jargon. Respond ONLY in JSON (no markdown, no preamble):
+{"band":6.5,"level":"Competent User","note":"Generally effective communication despite hesitations","criteria":[{"name":"Fluency & coherence","score":6.5},{"name":"Lexical resource","score":6.5},{"name":"Grammatical range","score":6.0},{"name":"Task completion","score":7.0}],"feedback":"3-4 short, warm sentences about the response quality, coverage of cue points, language use, and coherence.","tips":"3 specific, friendly improvement tips as a single string with \\n between each, e.g. 1. Tip\\n2. Tip\\n3. Tip"}`;
+  }
+
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:1000,messages:[{role:'user',content:prompt}]})});
+    const data=await res.json();
+    const raw=data.content.map(b=>b.text||'').join('');
+    const clean=raw.replace(/```json|```/g,'').trim();
+    const result=JSON.parse(clean);
+    showResults(result);
+  }catch(e){
+    showResults({band:'—',level:'Oops!',note:'Something went wrong',feedback:"We couldn't reach the scoring helper. Please check your internet connection and try again.",criteria:[],tips:''});
+  }
+}
+
+function emojiForBand(band){
+  const n=parseFloat(band);
+  if(isNaN(n))return '🤔';
+  if(n>=8)return '🌟';
+  if(n>=6.5)return '🎉';
+  if(n>=5)return '👍';
+  return '💪';
+}
+
+function showResults(r){
+  document.getElementById('res-mod-badge').textContent=mNames[selMod];
+  document.getElementById('res-diff-badge').textContent=dNames[selDiff];
+  document.getElementById('res-diff-badge').style.cssText=dBadgeColor[selDiff]+';font-family:var(--font-display);font-weight:700';
+  document.getElementById('r-band').textContent=r.band;
+  document.getElementById('r-emoji').textContent=emojiForBand(r.band);
+  document.getElementById('r-level').textContent=r.level||'';
+  document.getElementById('r-note').textContent=r.note||'';
+
+  const cg=document.getElementById('r-crit');
+  cg.innerHTML=(r.criteria||[]).map(c=>{
+    const pct=((parseFloat(c.score)||0)/9*100).toFixed(0);
+    return `<div class="crit-tile"><div class="crit-sc">${c.score}</div><div class="crit-nm">${c.name}</div><div class="crit-bar"><div class="crit-fill" style="width:${pct}%"></div></div></div>`;
+  }).join('');
+
+  let fbHtml='';
+  if(r.feedback){fbHtml+=`<div class="fb-section"><div class="fb-label"><i class="ti ti-message-2" aria-hidden="true"></i> What the examiner says</div><div class="fb-text">${r.feedback.replace(/\n/g,'<br>')}</div></div>`;}
+  if(r.tips){
+    const tips=r.tips.split('\n').filter(t=>t.trim());
+    const tipHtml=tips.map((t,i)=>`<div class="tip-item"><div class="tip-num">${i+1}</div><span>${t.replace(/^\d+\.\s*/,'')}</span></div>`).join('');
+    fbHtml+=`<div class="fb-section"><div class="fb-label"><i class="ti ti-bulb" aria-hidden="true"></i> Ways to do even better</div>${tipHtml}</div>`;
+  }
+  document.getElementById('r-fb').innerHTML=fbHtml||'<div class="fb-section"><div class="fb-text" style="color:var(--ink-soft)">No feedback available.</div></div>';
+
+  showScreen('s-results');
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelector('.app').scrollTop=0;
+}
+function goHome(){
+  clearInterval(tInterval);stopTTS();
+  selDiff=null;selMod=null;
+  document.querySelectorAll('.diff-card').forEach(c=>c.classList.remove('sel-easy','sel-medium','sel-hard'));
+  document.querySelectorAll('.mod-card').forEach(c=>c.classList.remove('selected'));
+  checkReady();
+  showScreen('s-home');
+}
+function retake(){
+  const d=selDiff,m=selMod;
+  goHome();
+  selDiff=d;selMod=m;
+  document.querySelectorAll('.diff-card').forEach(c=>{if(c.dataset.diff===d)c.classList.add('sel-'+d);});
+  document.querySelectorAll('.mod-card').forEach(c=>{if(c.dataset.mod===m)c.classList.add('selected');});
+  checkReady();
+  beginTest();
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  checkReady();
+});
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  });
+}
+
+</script>
+</body>
+</html>
